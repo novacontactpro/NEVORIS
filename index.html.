@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b13">
+  <title>NEVORIS — A NEW ERA FOR EVERYONE</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#080b13;color:#fff}
+    header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b3a}
+    .logo{font-size:27px;font-weight:800;letter-spacing:5px;color:#fff}
+    nav a{color:#c4cad8;text-decoration:none;margin-left:20px;font-size:13px}
+    .hero{padding:90px 8%;text-align:center;background:radial-gradient(circle at 50% 20%,#19365d,#080b13 65%)}
+    .tag{color:#72baff;letter-spacing:4px;font-size:11px}
+    h1{font-size:clamp(42px,8vw,82px);margin:25px 0;letter-spacing:5px}
+    .hero p{color:#c2c9d6;line-height:1.8;max-width:620px;margin:auto}
+    .search{margin:35px auto;max-width:550px;display:flex;gap:8px}
+    input{flex:1;min-width:0;padding:16px;border-radius:8px;border:1px solid #3b4962;background:#101827;color:white}
+    button{padding:15px 22px;background:#a9d8ff;color:#07101e;border:0;border-radius:8px;font-weight:bold}
+    main{padding:55px 7%}
+    .section-title{font-size:27px;margin-bottom:12px}
+    .intro{color:#9ba8bb;margin-bottom:25px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+    .card{padding:25px;border:1px solid #283449;border-radius:14px;background:linear-gradient(145deg,#17243a,#0d1320);min-height:145px}
+    .card h3{margin-bottom:13px;color:#b9ddff}
+    .card p{color:#aab5c5;line-height:1.6;font-size:14px}
+    .banner{margin:55px 0;padding:45px 25px;text-align:center;border:1px solid #344d6c;border-radius:18px;background:#101c30}
+    .banner h2{font-size:30px;margin-bottom:15px}
+    footer{padding:30px 7%;border-top:1px solid #252b3a;color:#8793a7;text-align:center;font-size:13px}
+    @media(max-width:650px){header{flex-direction:column;gap:18px}nav a{margin:0 7px}.hero{padding:65px 6%}.search{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NEVORIS</div>
+    <nav>
+      <a href="#shop">SHOP</a>
+      <a href="#inspire">INSPIRE</a>
+      <a href="#watch">WATCH</a>
+      <a href="#creators">CREATORS</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="tag">THE FUTURE OF GLOBAL COMMERCE</div>
+    <h1>NEVORIS</h1>
+    <p>A new world of shopping, inspiration, creativity and discovery. Everything comes together in one global experience.</p>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="What are you looking for?">
+      <button onclick="search()">Explore</button>
+    </div>
+    <p>A NEW ERA FOR EVERYONE.</p>
+  </section>
+
+  <main>
+    <section id="shop">
+      <h2 class="section-title">SHOP</h2>
+      <p class="intro">Discover products and brands from around the world.</p>
+      <div class="grid">
+        <article class="card"><h3>Fashion</h3><p>Discover new styles and collections.</p></article>
+        <article class="card"><h3>Technology</h3><p>Explore the latest innovations.</p></article>
+        <article class="card"><h3>Beauty & Lifestyle</h3><p>Find products for everyday life.</p></article>
+        <article class="card"><h3>Home & Design</h3><p>Bring new ideas into your space.</p></article>
+      </div>
+    </section>
+
+    <section id="inspire" style="margin-top:60px">
+      <h2 class="section-title">INSPIRE</h2>
+      <p class="intro">Ideas, trends and visual discoveries.</p>
+      <div class="grid">
+        <article class="card"><h3>Discover</h3><p>Explore inspiration from a global community.</p></article>
+        <article class="card"><h3>Collections</h3><p>Save and organize your favorite ideas.</p></article>
+      </div>
+    </section>
+
+    <section id="watch" style="margin-top:60px">
+      <h2 class="section-title">WATCH</h2>
+      <p class="intro">Videos, product stories and brand experiences.</p>
+      <div class="grid">
+        <article class="card"><h3>Product videos</h3><p>See products in action.</p></article>
+        <article class="card"><h3>Brand stories</h3><p>Discover the people behind the brands.</p></article>
+      </div>
+    </section>
+
+    <section id="creators" style="margin-top:60px">
+      <h2 class="section-title">CREATORS</h2>
+      <p class="intro">A space for creators and brand collaborations.</p>
+      <div class="grid">
+        <article class="card"><h3>Creator profiles</h3><p>Showcase your creativity.</p></article>
+        <article class="card"><h3>Collaborations</h3><p>Connect creators with brands.</p></article>
+      </div>
+    </section>
+
+    <section style="margin-top:60px">
+      <h2 class="section-title">AI EXPERIENCE</h2>
+      <p class="intro">A smarter way to discover and compare.</p>
+      <div class="grid">
+        <article class="card"><h3>AI Shopping Assistant</h3><p>Get help finding products that match your needs.</p></article>
+        <article class="card"><h3>Smart Discovery</h3><p>Explore relevant ideas and recommendations.</p></article>
+      </div>
+    </section>
+
+    <section style="margin-top:60px">
+      <h2 class="section-title">SELLER CENTER</h2>
+      <p class="intro">Tools for businesses and independent sellers.</p>
+      <div class="grid">
+        <article class="card"><h3>My Store</h3><p>Manage your future online storefront.</p></article>
+        <article class="card"><h3>Orders & Analytics</h3><p>Track business activity in one place.</p></article>
+      </div>
+    </section>
+
+    <section class="banner">
+      <h2>A NEW ERA FOR EVERYONE.</h2>
+      <p>One platform. Endless possibilities.</p>
+    </section>
+  </main>
+
+  <footer>
+    NEVORIS © 2026 — A NEW ERA FOR EVERYONE.
+  </footer>
+
+  <script>
+    function search(){
+      const value=document.getElementById('searchInput').value.trim();
+      if(value){
+        alert('NEVORIS discovery: '+value+' — Coming soon.');
+      }else{
+        alert('Please enter what you are looking for.');
+      }
+    }
+  </script>
+</body>
+</html>
