@@ -1,32 +1,33 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NEVORIS - Shopping, technology and innovation.">
-<title>NEVORIS — Shopping</title>
+<meta name="description" content="NEVORIS Shopping marketplace">
+<title>NEVORIS Shopping</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080d18;color:#fff}
+body{font-family:Arial,sans-serif;background:#080d18;color:white}
 header{padding:18px 6%;background:#0d1728;border-bottom:1px solid #263952}
 .top{display:flex;justify-content:space-between;align-items:center;gap:15px}
 .logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#75baff}
+button{cursor:pointer}
 .cart{background:#75baff;color:#07101e;border:0;padding:12px 17px;border-radius:8px;font-weight:bold}
 nav{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}
 nav a{color:#d5deed;text-decoration:none;font-size:14px}
-.hero{text-align:center;padding:65px 6%;background:radial-gradient(circle at 50% 20%,#19365d,#080d18 70%)}
+.hero{text-align:center;padding:60px 6%;background:radial-gradient(circle at 50% 20%,#19365d,#080d18 70%)}
 .tag{color:#75baff;letter-spacing:3px;font-size:12px}
 h1{font-size:clamp(38px,7vw,68px);margin:20px 0}
-.hero p{color:#b4c2d7;line-height:1.7;max-width:600px;margin:auto}
-.search{display:flex;max-width:550px;margin:28px auto 0;gap:10px}
-.search input{flex:1;min-width:0;padding:15px;border-radius:8px;border:1px solid #344966;background:#101b2c;color:white}
+.hero p{color:#b4c2d7;line-height:1.7}
+.search{max-width:550px;margin:25px auto}
+.search input{width:100%;padding:15px;border-radius:8px;border:1px solid #344966;background:#101b2c;color:white}
 main{padding:40px 6%;max-width:1300px;margin:auto}
 h2{font-size:27px;margin-bottom:20px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:15px;margin-bottom:30px}
-.category{white-space:nowrap;padding:12px 18px;border:1px solid #344966;border-radius:25px;background:#101b2c;color:white;cursor:pointer}
-.category.active,.category:hover{background:#75baff;color:#07101e;border-color:#75baff}
+.categories{display:flex;gap:10px;overflow-x:auto;margin-bottom:30px}
+.category{white-space:nowrap;padding:12px 18px;border:1px solid #344966;border-radius:25px;background:#101b2c;color:white}
+.category.active,.category:hover{background:#75baff;color:#07101e}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
 .card{background:#111e30;border:1px solid #263952;border-radius:14px;overflow:hidden}
 .product-image{height:170px;display:flex;align-items:center;justify-content:center;font-size:75px;background:linear-gradient(140deg,#1b3555,#101a2b)}
@@ -35,26 +36,34 @@ h2{font-size:27px;margin-bottom:20px}
 .info h3{margin:9px 0;font-size:18px}
 .info p{color:#aab5c5;font-size:13px;line-height:1.5;min-height:38px}
 .price{font-size:21px;font-weight:bold;margin:15px 0}
-.add{width:100%;padding:13px;background:#75baff;color:#07101e;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.add,.view{width:100%;padding:12px;border:0;border-radius:8px;font-weight:bold;margin-top:8px}
+.add{background:#75baff;color:#07101e}
+.view{background:#263c59;color:white}
 .add:hover{background:#a4d3ff}
-.demo{font-size:11px;color:#8796aa;margin-top:10px}
+.view:hover{background:#385779}
+.demo{font-size:11px;color:#8796aa;margin-top:15px}
 .cart-panel{display:none;background:#111e30;border:1px solid #344966;padding:20px;border-radius:12px;margin:25px 0}
-.cart-panel h3{margin-bottom:15px}
-.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #263952;color:#d5deed}
+.cart-line{padding:10px 0;border-bottom:1px solid #263952;color:#d5deed}
 .cart-total{font-weight:bold;font-size:19px;margin-top:15px}
-.empty{color:#aab5c5}
-footer{text-align:center;padding:35px 6%;border-top:1px solid #263952;color:#8796aa;font-size:13px}
+.details{display:none;position:fixed;inset:0;background:#000c;z-index:10;overflow-y:auto;padding:20px}
+.details-box{max-width:650px;margin:35px auto;background:#111e30;border:1px solid #344966;border-radius:15px;overflow:hidden}
+.details-image{height:240px;display:flex;align-items:center;justify-content:center;font-size:110px;background:linear-gradient(140deg,#1b3555,#101a2b)}
+.details-content{padding:25px}
+.details-content h2{margin:10px 0}
+.details-content p{color:#c1ccdc;line-height:1.7;margin:12px 0}
+.close{float:right;background:#344966;color:white;border:0;padding:10px 15px;border-radius:7px}
+.seller{margin-top:55px;text-align:center;padding:35px;background:#142743;border-radius:15px}
+footer{text-align:center;padding:35px;color:#8796aa;border-top:1px solid #263952;font-size:13px}
 @media(max-width:600px){
 header{padding:17px 5%}
 nav{gap:15px}
-.hero{padding:55px 5%}
-.search{flex-direction:column}
 main{padding:30px 5%}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product-image{height:125px;font-size:55px}
 .info{padding:12px}
 .info h3{font-size:15px}
 .price{font-size:18px}
+.details-image{height:180px}
 }
 </style>
 </head>
@@ -64,12 +73,12 @@ main{padding:30px 5%}
 <header>
 <div class="top">
 <div class="logo">NEVORIS</div>
-<button class="cart" onclick="toggleCart()">🛒 Panier (<span id="cartCount">0</span>)</button>
+<button class="cart" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
 </div>
 <nav>
 <a href="#shop">Shopping</a>
-<a href="#categories">Catégories</a>
-<a href="#business">Vendeurs</a>
+<a href="#categories">Categories</a>
+<a href="#business">Sellers</a>
 <a href="#footer">Contact</a>
 </nav>
 </header>
@@ -100,23 +109,40 @@ main{padding:30px 5%}
 <section>
 <h2>Featured products</h2>
 <div class="grid" id="productGrid"></div>
-<p class="demo">* Demo products and illustrative prices. No real purchases are available yet.</p>
+<p class="demo">Demo products and illustrative prices. No real purchases are available yet.</p>
 </section>
 
 <section class="cart-panel" id="cartPanel">
 <h3>Your shopping cart</h3>
-<div id="cartItems"><p class="empty">Your cart is empty.</p></div>
+<div id="cartItems"></div>
 <div class="cart-total" id="cartTotal">Total: €0.00</div>
-<button class="add" style="margin-top:15px" onclick="clearCart()">Clear cart</button>
+<button class="add" onclick="clearCart()">Clear cart</button>
 </section>
 
-<section id="business" style="margin-top:55px;text-align:center;padding:35px;background:#142743;border-radius:15px">
+<section class="seller" id="business">
 <h2>Are you a seller?</h2>
-<p style="color:#c3d0e1;line-height:1.7;margin-bottom:20px">Join the NEVORIS marketplace and prepare to showcase your products to the world.</p>
+<p>Join the NEVORIS marketplace and prepare to showcase your products to the world.</p>
 <button class="add" style="max-width:220px" onclick="alert('Seller registration is coming soon!')">Become a seller</button>
 </section>
 
 </main>
+
+<div class="details" id="details" onclick="closeOutside(event)">
+<div class="details-box">
+<div class="details-content">
+<button class="close" onclick="closeDetails()">Close ✕</button>
+<div style="clear:both"></div>
+</div>
+<div class="details-image" id="detailImage"></div>
+<div class="details-content">
+<small id="detailCategory"></small>
+<h2 id="detailName"></h2>
+<p id="detailDescription"></p>
+<div class="price" id="detailPrice"></div>
+<button class="add" id="detailAdd">Add to cart</button>
+</div>
+</div>
+</div>
 
 <footer id="footer">
 <p>NEVORIS © 2026 — A NEW ERA FOR EVERYONE</p>
@@ -125,16 +151,16 @@ main{padding:30px 5%}
 
 <script>
 const products=[
-{id:1,name:"Urban Sneakers",category:"Fashion",price:49.90,icon:"👟",desc:"Modern everyday sneakers."},
-{id:2,name:"Classic Backpack",category:"Fashion",price:35.90,icon:"🎒",desc:"A practical everyday bag."},
-{id:3,name:"Smartphone",category:"Electronics",price:299.90,icon:"📱",desc:"A modern smartphone concept."},
-{id:4,name:"Wireless Headphones",category:"Electronics",price:59.90,icon:"🎧",desc:"Enjoy your favourite music."},
-{id:5,name:"Modern Lamp",category:"Home",price:39.90,icon:"💡",desc:"A stylish light for your home."},
-{id:6,name:"Home Decoration",category:"Home",price:24.90,icon:"🪴",desc:"Give your room a fresh look."},
-{id:7,name:"Beauty Care Set",category:"Beauty",price:29.90,icon:"🧴",desc:"A simple skincare collection."},
-{id:8,name:"Perfume",category:"Beauty",price:45.90,icon:"🧴",desc:"A fragrance concept."},
-{id:9,name:"Sports Ball",category:"Sport",price:19.90,icon:"⚽",desc:"For your next game."},
-{id:10,name:"Fitness Equipment",category:"Sport",price:34.90,icon:"🏋️",desc:"Equipment for home workouts."}
+{id:1,name:"Urban Sneakers",category:"Fashion",price:49.90,icon:"👟",desc:"Modern everyday sneakers designed for comfort and everyday style. A demo product for the NEVORIS marketplace."},
+{id:2,name:"Classic Backpack",category:"Fashion",price:35.90,icon:"🎒",desc:"A practical everyday backpack with a simple and modern design."},
+{id:3,name:"Smartphone",category:"Electronics",price:299.90,icon:"📱",desc:"A modern smartphone concept for communication, entertainment and everyday use."},
+{id:4,name:"Wireless Headphones",category:"Electronics",price:59.90,icon:"🎧",desc:"Enjoy your favourite music with these wireless headphone concept."},
+{id:5,name:"Modern Lamp",category:"Home",price:39.90,icon:"💡",desc:"A stylish lamp concept to bring light and atmosphere to your home."},
+{id:6,name:"Home Decoration",category:"Home",price:24.90,icon:"🪴",desc:"A decorative item concept to give your room a fresh look."},
+{id:7,name:"Beauty Care Set",category:"Beauty",price:29.90,icon:"🧴",desc:"A simple beauty care collection concept."},
+{id:8,name:"Perfume",category:"Beauty",price:45.90,icon:"🌸",desc:"A fragrance concept for the NEVORIS demo store."},
+{id:9,name:"Sports Ball",category:"Sport",price:19.90,icon:"⚽",desc:"A sports ball concept for your next game."},
+{id:10,name:"Fitness Equipment",category:"Sport",price:34.90,icon:"🏋️",desc:"A fitness equipment concept for home workouts."}
 ];
 
 let selectedCategory="All";
@@ -146,12 +172,11 @@ const filtered=products.filter(p=>
 (selectedCategory==="All"||p.category===selectedCategory)&&
 (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
 );
-
 const grid=document.getElementById("productGrid");
 grid.innerHTML="";
 
 if(filtered.length===0){
-grid.innerHTML='<p class="empty">No products found.</p>';
+grid.innerHTML='<p>No products found.</p>';
 return;
 }
 
@@ -165,10 +190,31 @@ card.innerHTML=`
 <h3>${p.name}</h3>
 <p>${p.desc}</p>
 <div class="price">€${p.price.toFixed(2)}</div>
+<button class="view" onclick="showDetails(${p.id})">View product</button>
 <button class="add" onclick="addToCart(${p.id})">Add to cart</button>
 </div>`;
 grid.appendChild(card);
 });
+}
+
+function showDetails(id){
+const p=products.find(item=>item.id===id);
+if(!p)return;
+document.getElementById("detailImage").textContent=p.icon;
+document.getElementById("detailCategory").textContent=p.category;
+document.getElementById("detailName").textContent=p.name;
+document.getElementById("detailDescription").textContent=p.desc;
+document.getElementById("detailPrice").textContent="€"+p.price.toFixed(2);
+document.getElementById("detailAdd").onclick=()=>addToCart(p.id);
+document.getElementById("details").style.display="block";
+}
+
+function closeDetails(){
+document.getElementById("details").style.display="none";
+}
+
+function closeOutside(event){
+if(event.target.id==="details")closeDetails();
 }
 
 function filterCategory(category,button){
@@ -181,26 +227,23 @@ displayProducts();
 function addToCart(id){
 const product=products.find(p=>p.id===id);
 const existing=cart.find(item=>item.id===id);
-if(existing){existing.quantity++;}
-else{cart.push({...product,quantity:1});}
+if(existing)existing.quantity++;
+else cart.push({...product,quantity:1});
 updateCart();
 }
 
 function updateCart(){
 const count=cart.reduce((sum,item)=>sum+item.quantity,0);
 const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-
 document.getElementById("cartCount").textContent=count;
 document.getElementById("cartTotal").textContent="Total: €"+total.toFixed(2);
 
 const area=document.getElementById("cartItems");
 area.innerHTML="";
-
 if(cart.length===0){
-area.innerHTML='<p class="empty">Your cart is empty.</p>';
+area.innerHTML="<p>Your cart is empty.</p>";
 return;
 }
-
 cart.forEach(item=>{
 const line=document.createElement("div");
 line.className="cart-line";
@@ -221,7 +264,6 @@ updateCart();
 }
 
 document.getElementById("searchInput").addEventListener("input",displayProducts);
-
 displayProducts();
 updateCart();
 </script>
