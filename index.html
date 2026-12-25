@@ -179,6 +179,35 @@ main{padding:30px 5%}
   </form>
 
   <p class="demo">Demo form only. Information is not saved or transmitted.</p>
+  <div style="margin-top:35px;padding-top:25px;border-top:1px solid #344966">
+  <h2>Submit a product for approval</h2>
+  <p>Send your product details to the NEVORIS administration team.</p>
+
+  <form onsubmit="event.preventDefault(); alert('Product submitted for review. Demo only: no data has been saved or sent.');">
+    <input type="text" placeholder="Product name" required>
+
+    <select required>
+      <option value="">Select product category</option>
+      <option>Fashion</option>
+      <option>Electronics</option>
+      <option>Home</option>
+      <option>Beauty</option>
+      <option>Sport</option>
+      <option>Other</option>
+    </select>
+
+    <input type="number" placeholder="Product price in EUR" min="0.01" step="0.01" required>
+
+    <textarea placeholder="Product description" required></textarea>
+
+    <label for="productImage">Product image</label>
+    <input type="file" id="productImage" accept="image/*">
+
+    <button class="add" type="submit">Submit product for approval</button>
+  </form>
+
+  <p class="demo">Demo only. Products are not saved, uploaded or published.</p>
+</div>
 </section>
 </main>
 
