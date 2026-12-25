@@ -52,7 +52,43 @@ h2{font-size:27px;margin-bottom:20px}
 .details-content h2{margin:10px 0}
 .details-content p{color:#c1ccdc;line-height:1.7;margin:12px 0}
 .close{float:right;background:#344966;color:white;border:0;padding:10px 15px;border-radius:7px}
-.seller{margin-top:55px;text-align:center;padding:35px;background:#142743;border-radius:15px}
+.seller{
+margin-top:55px;
+text-align:center;
+padding:35px;
+background:#142743;
+border:1px solid #344966;
+border-radius:15px;
+}
+.seller form{
+max-width:500px;
+margin:25px auto 0;
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+.seller input,
+.seller select,
+.seller textarea{
+width:100%;
+padding:15px;
+border:1px solid #344966;
+border-radius:8px;
+background:#0d1728;
+color:white;
+font-size:15px;
+}
+.seller textarea{
+min-height:120px;
+resize:vertical;
+}
+.seller input::placeholder,
+.seller textarea::placeholder{
+color:#8796aa;
+}
+.seller form button{
+margin-top:5px;
+}
 footer{text-align:center;padding:35px;color:#8796aa;border-top:1px solid #263952;font-size:13px}
 @media(max-width:600px){
 header{padding:17px 5%}
