@@ -118,9 +118,31 @@ main{padding:30px 5%}
 </section>
 
 <section class="seller" id="business">
-<h2>Are you a seller?</h2>
-<p>Join the NEVORIS marketplace and prepare to showcase your products to the world.</p>
-<button class="add" style="max-width:220px" onclick="alert('Seller registration is coming soon!')">Become a seller</button>
+  <h2>Become a NEVORIS seller</h2>
+  <p>Register your business and prepare to showcase your products internationally.</p>
+
+  <form onsubmit="event.preventDefault(); alert('Thank you! Seller registration demo completed. No information has been saved or sent.');">
+    <input type="text" placeholder="Store name" required>
+    <input type="text" placeholder="Your full name" required>
+    <input type="email" placeholder="Business email" required>
+    <input type="text" placeholder="Country" required>
+
+    <select required>
+      <option value="">Select your product category</option>
+      <option>Fashion</option>
+      <option>Electronics</option>
+      <option>Home</option>
+      <option>Beauty</option>
+      <option>Sport</option>
+      <option>Other</option>
+    </select>
+
+    <textarea placeholder="Describe your business and products" required></textarea>
+
+    <button class="add" type="submit">Submit registration</button>
+  </form>
+
+  <p class="demo">Demo form only. Information is not saved or transmitted.</p>
 </section>
 </main>
 
