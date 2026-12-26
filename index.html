@@ -432,7 +432,7 @@ document.getElementById("productForm").addEventListener("submit", async function
     .insert(product);
 
   if (error) {
-    alert("Product submission failed. Please try again.");
+    alert("Product submission failed: " + error.message);
     console.error(error);
     return;
   }
