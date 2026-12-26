@@ -566,33 +566,7 @@ document.getElementById("productForm").addEventListener("submit", async function
   this.reset();
 });
 
-  if (uploadError) {
-    alert("Image upload failed: " + uploadError.message);
-    console.error(uploadError);
-    return;
-  }
-
-  const product = {
-    product_name: fields[0].value.trim(),
-    category: fields[1].value,
-    price_eur: Number(fields[2].value),
-    description: fields[3].value.trim(),
-    image_url: filePath
-  };
-
-  const { error } = await supabaseClient
-    .from("products")
-    .insert(product);
-
-  if (error) {
-    alert("Product submission failed: " + error.message);
-    console.error(error);
-    return;
-  }
-
-  alert("Product and image submitted for review.");
-  this.reset();
-});
+  
 // NEVORIS ADMINISTRATION
 
 const adminLoginForm = document.getElementById("adminLoginForm");
