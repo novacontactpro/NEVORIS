@@ -487,6 +487,24 @@ document.getElementById("sellerForm").addEventListener("submit", async function(
 document.getElementById("productForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    alert("Please sign in with your seller account first.");
+    return;
+  }
+
+  const { data: seller, error: sellerError } = await supabaseClient
+    .from("sellers")
+    .select("id")
+    .eq("user_id", user.id)
+    .single();
+
+  if (sellerError || !seller) {
+    alert("Please submit your seller registration first.");
+    return;
+  }
+
   const fields = this.querySelectorAll("input, select, textarea");
   const imageFile = document.getElementById("productImage").files[0];
 
@@ -508,7 +526,7 @@ document.getElementById("productForm").addEventListener("submit", async function
   }
 
   const safeFileName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const filePath = "products/" + Date.now() + "-" + safeFileName;
+  const filePath = user.id + "/products/" + Date.now() + "-" + safeFileName;
 
   const { error: uploadError } = await supabaseClient
     .storage
@@ -517,6 +535,36 @@ document.getElementById("productForm").addEventListener("submit", async function
       contentType: imageFile.type,
       upsert: false
     });
+
+  if (uploadError) {
+    alert("Image upload failed: " + uploadError.message);
+    console.error(uploadError);
+    return;
+  }
+
+  const product = {
+    seller_id: seller.id,
+    product_name: fields[0].value.trim(),
+    category: fields[1].value,
+    price_eur: Number(fields[2].value),
+    description: fields[3].value.trim(),
+    image_url: filePath,
+    status: "pending"
+  };
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert(product);
+
+  if (error) {
+    alert("Product submission failed: " + error.message);
+    console.error(error);
+    return;
+  }
+
+  alert("Product and image submitted for review.");
+  this.reset();
+});
 
   if (uploadError) {
     alert("Image upload failed: " + uploadError.message);
