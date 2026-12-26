@@ -157,7 +157,20 @@ main{padding:30px 5%}
   <h2>Become a NEVORIS seller</h2>
   <p class="demo">Seller registration is open. All applications are subject to NEVORIS review.</p>
   <p>Register your business and prepare to showcase your products internationally.</p>
+<div class="card">
+  <h3>Seller account</h3>
+  <p>Create an account or sign in to submit products.</p>
 
+  <form id="sellerAuthForm">
+    <input type="email" id="sellerAuthEmail" placeholder="Your email address" required>
+    <input type="password" id="sellerAuthPassword" placeholder="Password (minimum 8 characters)" minlength="8" required>
+    <button class="add" type="submit">Create seller account</button>
+    <button class="add" type="button" id="sellerLoginButton">Sign in</button>
+    <button class="add" type="button" id="sellerLogoutButton">Sign out</button>
+  </form>
+
+  <p id="sellerAuthMessage"></p>
+</div>
   <form id="sellerForm">
     <input type="text" placeholder="Store name" required>
     <input type="text" placeholder="Your full name" required>
@@ -384,20 +397,75 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLIC_KEY
 );
+// NEVORIS - COMPTES VENDEURS
 
+const sellerAuthForm = document.getElementById("sellerAuthForm");
+const sellerAuthMessage = document.getElementById("sellerAuthMessage");
+
+sellerAuthForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("sellerAuthEmail").value.trim();
+  const password = document.getElementById("sellerAuthPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    sellerAuthMessage.textContent = "Registration failed: " + error.message;
+    return;
+  }
+
+  sellerAuthMessage.textContent = data.session
+    ? "Account created. You are signed in."
+    : "Account created. Please check your email to confirm your account.";
+});
+
+document.getElementById("sellerLoginButton").addEventListener("click", async function() {
+  const email = document.getElementById("sellerAuthEmail").value.trim();
+  const password = document.getElementById("sellerAuthPassword").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  sellerAuthMessage.textContent = error
+    ? "Sign-in failed: " + error.message
+    : "You are signed in successfully.";
+});
+
+document.getElementById("sellerLogoutButton").addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  sellerAuthMessage.textContent = error
+    ? "Sign-out failed: " + error.message
+    : "You are signed out.";
+});
 // Inscription vendeur
 document.getElementById("sellerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    alert("Please create a seller account or sign in before submitting your store.");
+    return;
+  }
+
   const fields = this.querySelectorAll("input, select, textarea");
 
   const seller = {
+    user_id: user.id,
     store_name: fields[0].value.trim(),
     full_name: fields[1].value.trim(),
     business_email: fields[2].value.trim(),
     country: fields[3].value.trim(),
     product_category: fields[4].value,
-    business_description: fields[5].value.trim()
+    business_description: fields[5].value.trim(),
+    status: "pending"
   };
 
   const { error } = await supabaseClient
@@ -405,7 +473,7 @@ document.getElementById("sellerForm").addEventListener("submit", async function(
     .insert(seller);
 
   if (error) {
-    alert("Registration failed. Please try again.");
+    alert("Registration failed: " + error.message);
     console.error(error);
     return;
   }
