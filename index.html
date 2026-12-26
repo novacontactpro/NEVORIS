@@ -429,6 +429,177 @@ document.getElementById("productForm").addEventListener("submit", async function
   alert("Product submitted for review.");
   this.reset();
 });
+// NEVORIS ADMINISTRATION
+
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminMessage = document.getElementById("adminMessage");
+const adminDashboard = document.getElementById("adminDashboard");
+
+function showAdminMessage(message) {
+  adminMessage.textContent = message;
+}
+
+async function loadAdminData() {
+  showAdminMessage("Loading applications...");
+
+  const { data: sellers, error: sellersError } = await supabaseClient
+    .from("sellers")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (sellersError) {
+    showAdminMessage("Unable to load seller applications.");
+    console.error(sellersError);
+    return;
+  }
+
+  const { data: products, error: productsError } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (productsError) {
+    showAdminMessage("Unable to load product submissions.");
+    console.error(productsError);
+    return;
+  }
+
+  const sellersArea = document.getElementById("adminSellers");
+  const productsArea = document.getElementById("adminProducts");
+
+  sellersArea.replaceChildren();
+  productsArea.replaceChildren();
+
+  function createApplicationCard(item, type) {
+    const card = document.createElement("div");
+    card.style.cssText = "background:#0d1728;padding:15px;margin:12px 0;border-radius:8px;border:1px solid #344966";
+
+    const title = document.createElement("h4");
+    title.textContent = type === "seller" ? item.store_name : item.product_name;
+    card.appendChild(title);
+
+    const details = document.createElement("p");
+    details.style.cssText = "color:#c1ccdc;margin:10px 0;white-space:pre-wrap";
+    details.textContent = type === "seller"
+      ? "Name: " + item.full_name +
+        "\nEmail: " + item.business_email +
+        "\nCountry: " + item.country +
+        "\nCategory: " + (item.product_category || "") +
+        "\nDescription: " + (item.business_description || "")
+      : "Category: " + item.category +
+        "\nPrice: €" + item.price_eur +
+        "\nDescription: " + (item.description || "");
+
+    card.appendChild(details);
+
+    const status = document.createElement("p");
+    status.textContent = "Current status: " + item.status;
+    status.style.margin = "10px 0";
+    card.appendChild(status);
+
+    const select = document.createElement("select");
+    select.style.cssText = "padding:10px;width:100%;border-radius:6px;background:#142743;color:white";
+
+    ["pending", "approved", "rejected"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      option.selected = item.status === value;
+      select.appendChild(option);
+    });
+
+    card.appendChild(select);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "add";
+    button.textContent = "Save status";
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      button.textContent = "Saving...";
+
+      const table = type === "seller" ? "sellers" : "products";
+
+      const { error } = await supabaseClient
+        .from(table)
+        .update({ status: select.value })
+        .eq("id", item.id);
+
+      if (error) {
+        showAdminMessage("Unable to update status.");
+        console.error(error);
+        button.disabled = false;
+        button.textContent = "Save status";
+        return;
+      }
+
+      showAdminMessage("Status updated successfully.");
+      await loadAdminData();
+    });
+
+    card.appendChild(button);
+    return card;
+  }
+
+  if (sellers.length === 0) {
+    sellersArea.textContent = "No seller applications yet.";
+  } else {
+    sellers.forEach(item => {
+      sellersArea.appendChild(createApplicationCard(item, "seller"));
+    });
+  }
+
+  if (products.length === 0) {
+    productsArea.textContent = "No product submissions yet.";
+  } else {
+    products.forEach(item => {
+      productsArea.appendChild(createApplicationCard(item, "product"));
+    });
+  }
+
+  showAdminMessage("Applications loaded.");
+}
+
+adminLoginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  showAdminMessage("Signing in...");
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showAdminMessage("Login failed. Check your email and password.");
+    console.error(error);
+    return;
+  }
+
+  adminLoginForm.style.display = "none";
+  adminDashboard.style.display = "block";
+
+  document.getElementById("adminPassword").value = "";
+  await loadAdminData();
+});
+
+document.getElementById("adminLogoutButton").addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showAdminMessage("Unable to sign out.");
+    console.error(error);
+    return;
+  }
+
+  adminDashboard.style.display = "none";
+  adminLoginForm.style.display = "flex";
+  showAdminMessage("You are signed out.");
+});
 document.getElementById("searchInput").addEventListener("input",displayProducts);
 displayProducts();
 updateCart();
