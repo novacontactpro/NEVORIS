@@ -233,6 +233,17 @@ main{padding:30px 5%}
 </footer>
 <section id="adminArea" style="max-width:900px;margin:40px auto;padding:25px;background:#142743;border:1px solid #344966;border-radius:15px;">
   <h2>NEVORIS Administration</h2>
+  <div id="passwordRecovery" style="display:none;margin:20px 0;padding:20px;background:#0d1728;border-radius:10px;">
+  <h3>Create a new password</h3>
+
+  <form id="newPasswordForm" style="display:flex;flex-direction:column;gap:12px;max-width:450px;">
+    <input id="newPassword" type="password" placeholder="New password" minlength="8" required>
+    <input id="confirmPassword" type="password" placeholder="Confirm new password" minlength="8" required>
+    <button class="add" type="submit">Save new password</button>
+  </form>
+
+  <p id="recoveryMessage" class="demo"></p>
+</div>
 
   <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:12px;max-width:450px;">
     <input id="adminEmail" type="email" placeholder="Administrator email" required>
