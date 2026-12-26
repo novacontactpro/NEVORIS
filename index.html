@@ -200,7 +200,7 @@ main{padding:30px 5%}
     <textarea placeholder="Product description" required></textarea>
 
     <label for="productImage">Product image</label>
-    <input type="file" id="productImage" accept="image/*">
+    <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp" required>
 
     <button class="add" type="submit">Submit product for approval</button>
   </form>
@@ -414,17 +414,54 @@ document.getElementById("sellerForm").addEventListener("submit", async function(
   this.reset();
 });
 
+
 // Soumission produit
 document.getElementById("productForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const fields = this.querySelectorAll("input, select, textarea");
+  const imageFile = document.getElementById("productImage").files[0];
+
+  if (!imageFile) {
+    alert("Please select a product image.");
+    return;
+  }
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(imageFile.type)) {
+    alert("Only JPEG, PNG and WebP images are allowed.");
+    return;
+  }
+
+  if (imageFile.size > 5 * 1024 * 1024) {
+    alert("Image must not exceed 5 MB.");
+    return;
+  }
+
+  const safeFileName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = "products/" + Date.now() + "-" + safeFileName;
+
+  const { error: uploadError } = await supabaseClient
+    .storage
+    .from("product-images")
+    .upload(filePath, imageFile, {
+      contentType: imageFile.type,
+      upsert: false
+    });
+
+  if (uploadError) {
+    alert("Image upload failed: " + uploadError.message);
+    console.error(uploadError);
+    return;
+  }
 
   const product = {
     product_name: fields[0].value.trim(),
     category: fields[1].value,
     price_eur: Number(fields[2].value),
-    description: fields[3].value.trim()
+    description: fields[3].value.trim(),
+    image_url: filePath
   };
 
   const { error } = await supabaseClient
@@ -437,7 +474,7 @@ document.getElementById("productForm").addEventListener("submit", async function
     return;
   }
 
-  alert("Product submitted for review.");
+  alert("Product and image submitted for review.");
   this.reset();
 });
 // NEVORIS ADMINISTRATION
