@@ -445,7 +445,53 @@ document.getElementById("productForm").addEventListener("submit", async function
 const adminLoginForm = document.getElementById("adminLoginForm");
 const adminMessage = document.getElementById("adminMessage");
 const adminDashboard = document.getElementById("adminDashboard");
+const passwordRecovery = document.getElementById("passwordRecovery");
+const newPasswordForm = document.getElementById("newPasswordForm");
+const recoveryMessage = document.getElementById("recoveryMessage");
 
+// Détecter l'ouverture du lien de réinitialisation
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    passwordRecovery.style.display = "block";
+    adminLoginForm.style.display = "none";
+    adminDashboard.style.display = "none";
+  }
+});
+
+// Enregistrer le nouveau mot de passe
+newPasswordForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (newPassword.length < 8) {
+    recoveryMessage.textContent = "Use at least 8 characters.";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    recoveryMessage.textContent = "Passwords do not match.";
+    return;
+  }
+
+  recoveryMessage.textContent = "Saving new password...";
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    recoveryMessage.textContent = "Unable to update password. Request a new recovery email and try again.";
+    console.error(error);
+    return;
+  }
+
+  recoveryMessage.textContent = "Password updated. You can now sign in.";
+  newPasswordForm.reset();
+  passwordRecovery.style.display = "none";
+  adminLoginForm.style.display = "flex";
+});
 function showAdminMessage(message) {
   adminMessage.textContent = message;
 }
