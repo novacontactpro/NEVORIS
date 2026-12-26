@@ -231,6 +231,27 @@ main{padding:30px 5%}
 <p>NEVORIS © 2026 — A NEW ERA FOR EVERYONE</p>
 <p style="margin-top:10px">Innovation • Technology • Opportunity</p>
 </footer>
+<section id="adminArea" style="max-width:900px;margin:40px auto;padding:25px;background:#142743;border:1px solid #344966;border-radius:15px;">
+  <h2>NEVORIS Administration</h2>
+
+  <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:12px;max-width:450px;">
+    <input id="adminEmail" type="email" placeholder="Administrator email" required>
+    <input id="adminPassword" type="password" placeholder="Password" required>
+    <button class="add" type="submit">Sign in</button>
+  </form>
+
+  <p id="adminMessage" class="demo" aria-live="polite"></p>
+
+  <div id="adminDashboard" style="display:none;margin-top:25px;">
+    <button id="adminLogoutButton" class="view" type="button">Sign out</button>
+
+    <h3 style="margin-top:20px;">Seller applications</h3>
+    <div id="adminSellers"></div>
+
+    <h3 style="margin-top:25px;">Product submissions</h3>
+    <div id="adminProducts"></div>
+  </div>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const products=[
