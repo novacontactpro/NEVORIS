@@ -346,7 +346,69 @@ function clearCart(){
 cart=[];
 updateCart();
 }
+const SUPABASE_URL = "https://yfnqoxizbcxicnztjxnk.supabase.co";
+const SUPABASE_PUBLIC_KEY = "COLLE_ICI_TA_CLE_PUBLIQUE_SB";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLIC_KEY
+);
+
+// Inscription vendeur
+document.getElementById("sellerForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const fields = this.querySelectorAll("input, select, textarea");
+
+  const seller = {
+    store_name: fields[0].value.trim(),
+    full_name: fields[1].value.trim(),
+    business_email: fields[2].value.trim(),
+    country: fields[3].value.trim(),
+    product_category: fields[4].value,
+    business_description: fields[5].value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from("sellers")
+    .insert(seller);
+
+  if (error) {
+    alert("Registration failed. Please try again.");
+    console.error(error);
+    return;
+  }
+
+  alert("Seller registration submitted for review.");
+  this.reset();
+});
+
+// Soumission produit
+document.getElementById("productForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const fields = this.querySelectorAll("input, select, textarea");
+
+  const product = {
+    product_name: fields[0].value.trim(),
+    category: fields[1].value,
+    price_eur: Number(fields[2].value),
+    description: fields[3].value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert(product);
+
+  if (error) {
+    alert("Product submission failed. Please try again.");
+    console.error(error);
+    return;
+  }
+
+  alert("Product submitted for review.");
+  this.reset();
+});
 document.getElementById("searchInput").addEventListener("input",displayProducts);
 displayProducts();
 updateCart();
