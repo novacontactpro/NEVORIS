@@ -143,7 +143,7 @@ main{padding:30px 5%}
 <section>
 <h2>Featured products</h2>
 <div class="grid" id="productGrid"></div>
-<p class="demo">Demo products and illustrative prices. No real purchases are available yet.</p>
+<p class="demo">Products displayed are approved by NEVORIS. Online payments are not available yet. </p>
 </section>
 
 <section class="cart-panel" id="cartPanel">
@@ -218,7 +218,7 @@ main{padding:30px 5%}
     <button class="add" type="submit">Submit product for approval</button>
   </form>
 
-  <p class="demo">Product details are saved for review. Images are not uploaded yet.</p>
+  <p class="demo">  Product details and images are submitted for NEVORIS review.</p>
 </div>
 </section>
 </main>
@@ -301,7 +301,11 @@ filtered.forEach(p=>{
 const card=document.createElement("article");
 card.className="card";
 card.innerHTML=`
-<div class="product-image">${p.icon}</div>
+<div class="product-image">
+  ${p.imageUrl
+    ? `<img src="${p.imageUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
+    : p.icon}
+</div>
 <div class="info">
 <small>${p.category}</small>
 <h3>${p.name}</h3>
@@ -317,7 +321,10 @@ grid.appendChild(card);
 function showDetails(id){
 const p=products.find(item=>item.id===id);
 if(!p)return;
-document.getElementById("detailImage").textContent=p.icon;
+const detailImage = document.getElementById("detailImage");
+detailImage.innerHTML = p.imageUrl
+  ? `<img src="${p.imageUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
+  : p.icon;
 document.getElementById("detailCategory").textContent=p.category;
 document.getElementById("detailName").textContent=p.name;
 document.getElementById("detailDescription").textContent=p.desc;
