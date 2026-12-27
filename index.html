@@ -390,7 +390,7 @@ const supabaseClient = window.supabase.createClient(
 async function loadApprovedProducts() {
   const { data, error } = await supabaseClient
     .from("products")
-    .select("id, product_name, category, price_eur, description, status")
+    .select("id, product_name, category, price_eur, description, image_url, status")
     .eq("status", "approved")
     .order("created_at", { ascending: false });
 
@@ -401,14 +401,23 @@ async function loadApprovedProducts() {
     return;
   }
 
-  products = (data || []).map(product => ({
-    id: product.id,
-    name: product.product_name,
-    category: product.category,
-    price: Number(product.price_eur),
-    icon: "📦",
-    desc: product.description || ""
-  }));
+  products = (data || []).map(product => {
+    const imageUrl = product.image_url
+      ? supabaseClient.storage
+          .from("product-images")
+          .getPublicUrl(product.image_url).data.publicUrl
+      : null;
+
+    return {
+      id: product.id,
+      name: product.product_name,
+      category: product.category,
+      price: Number(product.price_eur),
+      imageUrl: imageUrl,
+      icon: "📦",
+      desc: product.description || ""
+    };
+  });
 
   displayProducts();
 }
