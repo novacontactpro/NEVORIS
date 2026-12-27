@@ -278,18 +278,7 @@ main{padding:30px 5%}
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const products=[
-{id:1,name:"Urban Sneakers",category:"Fashion",price:49.90,icon:"👟",desc:"Modern everyday sneakers designed for comfort and everyday style. A demo product for the NEVORIS marketplace."},
-{id:2,name:"Classic Backpack",category:"Fashion",price:35.90,icon:"🎒",desc:"A practical everyday backpack with a simple and modern design."},
-{id:3,name:"Smartphone",category:"Electronics",price:299.90,icon:"📱",desc:"A modern smartphone concept for communication, entertainment and everyday use."},
-{id:4,name:"Wireless Headphones",category:"Electronics",price:59.90,icon:"🎧",desc:"Enjoy your favourite music with these wireless headphone concept."},
-{id:5,name:"Modern Lamp",category:"Home",price:39.90,icon:"💡",desc:"A stylish lamp concept to bring light and atmosphere to your home."},
-{id:6,name:"Home Decoration",category:"Home",price:24.90,icon:"🪴",desc:"A decorative item concept to give your room a fresh look."},
-{id:7,name:"Beauty Care Set",category:"Beauty",price:29.90,icon:"🧴",desc:"A simple beauty care collection concept."},
-{id:8,name:"Perfume",category:"Beauty",price:45.90,icon:"🌸",desc:"A fragrance concept for the NEVORIS demo store."},
-{id:9,name:"Sports Ball",category:"Sport",price:19.90,icon:"⚽",desc:"A sports ball concept for your next game."},
-{id:10,name:"Fitness Equipment",category:"Sport",price:34.90,icon:"🏋️",desc:"A fitness equipment concept for home workouts."}
-];
+let products = [];
 
 let selectedCategory="All";
 let cart=[];
@@ -318,8 +307,8 @@ card.innerHTML=`
 <h3>${p.name}</h3>
 <p>${p.desc}</p>
 <div class="price">€${p.price.toFixed(2)}</div>
-<button class="view" onclick="showDetails(${p.id})">View product</button>
-<button class="add" onclick="addToCart(${p.id})">Add to cart</button>
+<button class="view" onclick="showDetails('${p.id}')">View product</button>
+<button class="add" onclick="addToCart('${p.id}')">Add to cart</button>
 </div>`;
 grid.appendChild(card);
 });
@@ -397,6 +386,32 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLIC_KEY
 );
+// Charger uniquement les produits approuvés
+async function loadApprovedProducts() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id, product_name, category, price_eur, description, status")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Unable to load approved products:", error);
+    document.getElementById("productGrid").textContent =
+      "Unable to load products. Please try again later.";
+    return;
+  }
+
+  products = (data || []).map(product => ({
+    id: product.id,
+    name: product.product_name,
+    category: product.category,
+    price: Number(product.price_eur),
+    icon: "📦",
+    desc: product.description || ""
+  }));
+
+  displayProducts();
+}
 // NEVORIS - COMPTES VENDEURS
 
 const sellerAuthForm = document.getElementById("sellerAuthForm");
@@ -785,7 +800,7 @@ document.getElementById("adminLogoutButton").addEventListener("click", async fun
   showAdminMessage("You are signed out.");
 });
 document.getElementById("searchInput").addEventListener("input",displayProducts);
-displayProducts();
+loadApprovedProducts();
 updateCart();
 </script>
 </body>
