@@ -352,9 +352,19 @@ function showDetails(id){
 const p=products.find(item=>item.id===id);
 if(!p)return;
 const detailImage = document.getElementById("detailImage");
-detailImage.innerHTML = p.imageUrl
-  ? `<img src="${p.imageUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
-  : p.icon;
+detailImage.replaceChildren();
+
+if (p.imageUrl) {
+  const img = document.createElement("img");
+  img.src = p.imageUrl;
+  img.alt = p.name;
+  img.style.width = "100%";
+  img.style.height = "100%";
+  img.style.objectFit = "cover";
+  detailImage.appendChild(img);
+} else {
+  detailImage.textContent = p.icon;
+}
 document.getElementById("detailCategory").textContent=p.category;
 document.getElementById("detailName").textContent=p.name;
 document.getElementById("detailDescription").textContent=p.desc;
