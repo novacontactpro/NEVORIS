@@ -296,26 +296,56 @@ if(filtered.length===0){
 grid.innerHTML='<p>No products found.</p>';
 return;
 }
+filtered.forEach(p => {
+  const card = document.createElement("article");
+  card.className = "card";
 
-filtered.forEach(p=>{
-const card=document.createElement("article");
-card.className="card";
-card.innerHTML=`
-<div class="product-image">
-  ${p.imageUrl
-    ? `<img src="${p.imageUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
-    : p.icon}
-</div>
-<div class="info">
-<small>${p.category}</small>
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<div class="price">€${p.price.toFixed(2)}</div>
-<button class="view" onclick="showDetails('${p.id}')">View product</button>
-<button class="add" onclick="addToCart('${p.id}')">Add to cart</button>
-</div>`;
-grid.appendChild(card);
+  const imageArea = document.createElement("div");
+  imageArea.className = "product-image";
+
+  if (p.imageUrl) {
+    const img = document.createElement("img");
+    img.src = p.imageUrl;
+    img.alt = p.name;
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    imageArea.appendChild(img);
+  } else {
+    imageArea.textContent = p.icon;
+  }
+
+  const info = document.createElement("div");
+  info.className = "info";
+
+  const category = document.createElement("small");
+  category.textContent = p.category;
+
+  const name = document.createElement("h3");
+  name.textContent = p.name;
+
+  const description = document.createElement("p");
+  description.textContent = p.desc;
+
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = "€" + p.price.toFixed(2);
+
+  const viewButton = document.createElement("button");
+  viewButton.className = "view";
+  viewButton.textContent = "View product";
+  viewButton.addEventListener("click", () => showDetails(p.id));
+
+  const addButton = document.createElement("button");
+  addButton.className = "add";
+  addButton.textContent = "Add to cart";
+  addButton.addEventListener("click", () => addToCart(p.id));
+
+  info.append(category, name, description, price, viewButton, addButton);
+  card.append(imageArea, info);
+  grid.appendChild(card);
 });
+
 }
 
 function showDetails(id){
