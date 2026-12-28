@@ -451,7 +451,7 @@ async function loadApprovedProducts() {
   products = (data || []).map(product => {
     const imageUrl = product.image_url
       ? supabaseClient.storage
-          .from("product-images")
+          .from("product-images-public")
           .getPublicUrl(product.image_url).data.publicUrl
       : null;
 
@@ -601,7 +601,7 @@ document.getElementById("productForm").addEventListener("submit", async function
 
   const { error: uploadError } = await supabaseClient
     .storage
-    .from("product-images")
+    .from("product-images-public")
     .upload(filePath, imageFile, {
       contentType: imageFile.type,
       upsert: false
