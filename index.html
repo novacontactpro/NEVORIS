@@ -372,6 +372,79 @@ footer {
     padding: 10px !important;
   }
 }
+/* NEVORIS — cartes produits premium */
+
+.products,
+#products,
+.product-grid {
+  gap: 22px;
+}
+
+.product-card,
+.product {
+  background: #fffdf9;
+  border: 1px solid #eee4df;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(67, 32, 54, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover,
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(67, 32, 54, 0.13);
+}
+
+.product-card img,
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f5eee9;
+}
+
+.product-card h3,
+.product h3 {
+  color: #48243f;
+  font-weight: 700;
+}
+
+.product-card .price,
+.product .price {
+  color: #a66c43;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.product-card button,
+.product button {
+  background: #542747;
+  color: #fffaf5;
+  border: none;
+  border-radius: 24px;
+  padding: 11px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-card button:hover,
+.product button:hover {
+  background: #75415f;
+}
+
+@media (max-width: 600px) {
+  .products,
+  #products,
+  .product-grid {
+    gap: 13px;
+  }
+
+  .product-card,
+  .product {
+    border-radius: 14px;
+  }
+}
 </style>
 </head>
 
