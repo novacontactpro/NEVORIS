@@ -101,6 +101,277 @@ main{padding:30px 5%}
 .price{font-size:18px}
 .details-image{height:180px}
 }
+/* =====================================
+   NEVORIS — NOUVELLE IDENTITÉ VISUELLE
+   Prune • Ivoire • Champagne
+===================================== */
+
+:root {
+  --prune: #542747;
+  --prune-dark: #35172f;
+  --prune-light: #75435f;
+  --ivory: #fffaf3;
+  --cream: #f7efe5;
+  --champagne: #c99b62;
+  --text: #352b32;
+  --muted: #81747c;
+  --white: #ffffff;
+  --shadow: 0 12px 35px rgba(67, 35, 57, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ivory) !important;
+  color: var(--text) !important;
+  font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+header {
+  background: var(--prune-dark) !important;
+  color: white !important;
+  padding: 18px 5% !important;
+  box-shadow: 0 5px 25px rgba(40, 15, 35, 0.15);
+}
+
+.logo {
+  color: #f4d8b5 !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px;
+}
+
+.cart {
+  background: var(--champagne) !important;
+  color: var(--prune-dark) !important;
+  border-radius: 30px !important;
+  font-weight: 700;
+}
+
+nav {
+  background: var(--white) !important;
+  padding: 14px 5% !important;
+  border-bottom: 1px solid #eee2d8;
+}
+
+nav a {
+  color: var(--prune) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero {
+  background: linear-gradient(120deg, #35172f, #70415f) !important;
+  color: white !important;
+  border-radius: 0 0 30px 30px;
+  padding: 65px 6% !important;
+  text-align: center;
+}
+
+.tag {
+  color: #f0c99b !important;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+h1 {
+  color: white !important;
+  font-size: clamp(32px, 5vw, 56px) !important;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: #f5e9ef !important;
+  line-height: 1.7;
+}
+
+search {
+  background: white;
+  border-radius: 16px;
+}
+
+main {
+  padding: 35px 5% !important;
+}
+
+h2 {
+  color: var(--prune) !important;
+  font-weight: 800;
+}
+
+.categories {
+  gap: 12px;
+}
+
+.category {
+  background: white !important;
+  color: var(--prune) !important;
+  border: 1px solid #eadbdc !important;
+  border-radius: 30px !important;
+  padding: 11px 20px !important;
+  transition: 0.2s ease;
+}
+
+.category:hover,
+.category.active {
+  background: var(--prune) !important;
+  color: white !important;
+}
+
+.grid {
+  gap: 22px;
+}
+
+.card {
+  background: white !important;
+  border: 1px solid #f0e5e2 !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(67, 35, 57, 0.15);
+}
+
+.product-image {
+  background: var(--cream) !important;
+}
+
+.info {
+  padding: 18px !important;
+}
+
+.price {
+  color: var(--prune) !important;
+  font-size: 21px !important;
+  font-weight: 800;
+}
+
+.add,
+.view {
+  background: var(--prune) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 12px 17px !important;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add:hover,
+.view:hover {
+  background: var(--champagne) !important;
+  color: var(--prune-dark) !important;
+}
+
+.demo {
+  background: var(--cream) !important;
+  border-radius: 18px;
+}
+
+.cart-panel,
+.details-box,
+.seller {
+  background: white !important;
+  border: 1px solid #eee1e2 !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow);
+}
+
+.cart-line {
+  border-bottom: 1px solid #eee5e2;
+  padding: 12px 0;
+}
+
+.cart-total {
+  color: var(--prune) !important;
+  font-weight: 800;
+}
+
+.details-image {
+  background: var(--cream) !important;
+}
+
+.details-content {
+  color: var(--text) !important;
+}
+
+.close {
+  background: var(--prune) !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+.seller {
+  padding: 25px !important;
+}
+
+input,
+select,
+textarea {
+  background: #fffdf9 !important;
+  border: 1px solid #e6d8d8 !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  color: var(--text) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #c99b6266 !important;
+  border-color: var(--champagne) !important;
+}
+
+footer {
+  background: var(--prune-dark) !important;
+  color: #f8eaf1 !important;
+  padding: 35px 5% !important;
+}
+
+#adminArea {
+  background: var(--ivory);
+  color: var(--text);
+}
+
+/* AFFICHAGE MOBILE */
+
+@media (max-width: 700px) {
+  header {
+    padding: 15px 4% !important;
+  }
+
+  .hero {
+    padding: 45px 5% !important;
+    border-radius: 0 0 22px 22px;
+  }
+
+  main {
+    padding: 25px 4% !important;
+  }
+
+  .grid {
+    gap: 14px;
+  }
+
+  .card {
+    border-radius: 15px !important;
+  }
+
+  .info {
+    padding: 12px !important;
+  }
+
+  .add,
+  .view {
+    padding: 10px !important;
+  }
+}
 </style>
 </head>
 
